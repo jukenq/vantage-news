@@ -256,13 +256,13 @@ def build_payload(selection, today: date, now_local: datetime, cfg: dict) -> dic
                 f"\n\n{bar}\n**SESSION OUTLOOK**\n\n{outlook(high, medium, low, tz)}\n\n"
                 f"[View calendar]({link})\n*Source: Forex Factory*")
     return {
-        "username": "VANTAGE",
+        "username": "Vantage",
         "embeds": [{
-            "title": "📅 VANTAGE | DAILY FUTURES NEWS",
+            "title": "📅 Vantage | DAILY FUTURES NEWS",
             "url": link,
             "description": body[:4000],
             "color": int(cfg["embed_color"].lstrip("#"), 16),
-            "footer": {"text": f"All times Eastern ({TIME_LABEL})"},
+            "footer": {"text": f"All times in Eastern ({TIME_LABEL})"},
         }],
         "allowed_mentions": {"parse": []},
     }
