@@ -1,0 +1,56 @@
+name: VANTAGE Daily Briefing
+
+on:
+  schedule:
+    # Fires every 20 min, 13:05-17:45 UTC, Mon-Fri. That window contains 8:15-11:00 AM Central in BOTH
+    # CDT (UTC-5) and CST (UTC-6). briefing.py checks America/Chicago local time itself, so nothing
+    # here needs changing when daylight saving starts or ends. Runs outside the send window exit in seconds.
+    - cron: "5,25,45 13-17 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build the message and print it to the log; send nothing"
+        type: boolean
+        default: true
+      force:
+        description: "Ignore time/weekend/already-sent checks (a real test post if dry_run is off)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # only used to commit state/last_sent.json (duplicate protection)
+
+concurrency:
+  group: vantage-briefing
+  cancel-in-progress: false
+
+jobs:
+  briefing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run briefing
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          flags=""
+          [ "$DRY_RUN" = "true" ] && flags="$flags --dry-run"
+          [ "$FORCE" = "true" ] && flags="$flags --force"
+          python briefing.py $flags
+
+      - name: Save state (duplicate protection)
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/last_sent.json
+          git diff --cached --quiet || { git commit -m "state: $(date -u +%F)" && git push; }
