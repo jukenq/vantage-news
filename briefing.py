@@ -4,7 +4,7 @@
 Fetches the Forex Factory weekly calendar feed, selects today's USD events that
 matter for US index futures (NQ/ES), and posts one Discord embed. Standard
 library only. Designed to be run every ~20 minutes by GitHub Actions: each run
-decides for itself (in America/Chicago local time) whether it is time to send,
+decides for itself (in America/New_York local time) whether it is time to send,
 so daylight saving changes never shift the send time.
 
 Usage:
@@ -12,7 +12,7 @@ Usage:
   python briefing.py --dry-run       build and print the message, send nothing
   python briefing.py --force         ignore time/weekend/duplicate checks (test send; state not saved)
   python briefing.py --input f.json  read the calendar from a local file
-  python briefing.py --now 2026-12-18T08:20:00-06:00   pretend it is this moment (testing)
+  python briefing.py --now 2026-12-18T06:20:00-05:00   pretend it is this moment (testing)
 """
 import argparse
 import json
@@ -228,6 +228,8 @@ def outlook(high, medium, low, tz) -> str:
 
 
 def build_payload(selection, today: date, now_local: datetime, cfg: dict) -> dict:
+    global TIME_LABEL
+    TIME_LABEL = cfg.get("time_label", "ET")
     tz = ZoneInfo(cfg["timezone"])
     high, medium, low, holidays = selection
     cap = cfg["max_items"]
@@ -260,7 +262,7 @@ def build_payload(selection, today: date, now_local: datetime, cfg: dict) -> dic
             "url": link,
             "description": body[:4000],
             "color": int(cfg["embed_color"].lstrip("#"), 16),
-            "footer": {"text": f"All times {now_local.tzname()} (Central)"},
+            "footer": {"text": f"All times Eastern ({TIME_LABEL})"},
         }],
         "allowed_mentions": {"parse": []},
     }
