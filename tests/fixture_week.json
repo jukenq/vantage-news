@@ -1,0 +1,106 @@
+[
+ {
+  "title": "Unemployment Claims",
+  "country": "USD",
+  "date": "2026-12-17T08:30:00-05:00",
+  "impact": "High",
+  "forecast": "",
+  "previous": ""
+ },
+ {
+  "title": "German Ifo Business Climate",
+  "country": "EUR",
+  "date": "2026-12-17T04:00:00-05:00",
+  "impact": "Medium",
+  "forecast": "",
+  "previous": ""
+ },
+ {
+  "title": "BOJ Press Conference",
+  "country": "JPY",
+  "date": "2026-12-18T01:30:00-05:00",
+  "impact": "Medium",
+  "forecast": "",
+  "previous": ""
+ },
+ {
+  "title": "Core PCE Price Index m/m",
+  "country": "USD",
+  "date": "2026-12-18T08:30:00-05:00",
+  "impact": "High",
+  "forecast": "",
+  "previous": ""
+ },
+ {
+  "title": "Personal Spending m/m",
+  "country": "USD",
+  "date": "2026-12-18T08:30:00-05:00",
+  "impact": "Medium",
+  "forecast": "",
+  "previous": ""
+ },
+ {
+  "title": "Revised UoM Consumer Sentiment",
+  "country": "USD",
+  "date": "2026-12-18T10:00:00-05:00",
+  "impact": "Medium",
+  "forecast": "",
+  "previous": ""
+ },
+ {
+  "title": "FOMC Member Williams Speaks",
+  "country": "USD",
+  "date": "2026-12-18T12:30:00-05:00",
+  "impact": "Low",
+  "forecast": "",
+  "previous": ""
+ },
+ {
+  "title": "Fed Chair Powell Speaks",
+  "country": "USD",
+  "date": "2026-12-18T13:00:00-05:00",
+  "impact": "High",
+  "forecast": "",
+  "previous": ""
+ },
+ {
+  "title": "Federal Budget Balance",
+  "country": "USD",
+  "date": "2026-12-18T14:00:00-05:00",
+  "impact": "Low",
+  "forecast": "",
+  "previous": ""
+ },
+ {
+  "title": "Treasury Auction 20-y Bond",
+  "country": "USD",
+  "date": "2026-12-18T13:00:00-05:00",
+  "impact": "Low",
+  "forecast": "",
+  "previous": ""
+ },
+ {
+  "title": "Overnight-ish Event",
+  "country": "USD",
+  "date": "2026-12-19T00:30:00-05:00",
+  "impact": "Medium",
+  "forecast": "",
+  "previous": ""
+ },
+ {
+  "title": "Some Tentative Thing",
+  "country": "USD",
+  "date": "2026-12-18T00:00:00-05:00",
+  "impact": "Low",
+  "forecast": "",
+  "previous": ""
+ },
+ {
+  "title": "Retail Sales m/m",
+  "country": "USD",
+  "date": "2026-12-21T08:30:00-05:00",
+  "impact": "High",
+  "forecast": "",
+  "previous": ""
+ }
+]
