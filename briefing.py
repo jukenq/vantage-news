@@ -184,11 +184,14 @@ def select_today(events: list[Event], today: date, tz: ZoneInfo, currency: str, 
 
 
 # ------------------------------------------------------------------ formatting
+TIME_LABEL = "ET"
+
+
 def fmt_time(ev: Event, tz: ZoneInfo) -> str:
     if ev.all_day:
         return "All Day"
     t = ev.start.astimezone(tz)
-    return f"{t.hour % 12 or 12}:{t.minute:02d} {'AM' if t.hour < 12 else 'PM'}"
+    return f"{t.hour % 12 or 12}:{t.minute:02d} {'AM' if t.hour < 12 else 'PM'} {TIME_LABEL}"
 
 
 def esc(text: str) -> str:
