@@ -5,7 +5,7 @@ on:
     # Fires every 20 min, 13:05-17:45 UTC, Mon-Fri. That window contains 8:15-11:00 AM Central in BOTH
     # CDT (UTC-5) and CST (UTC-6). briefing.py checks America/Chicago local time itself, so nothing
     # here needs changing when daylight saving starts or ends. Runs outside the send window exit in seconds.
-        - cron: "5,25,45 10-14 * * 1-5"
+       - cron: "3,13,23,33,43,53 11-14 * * 1-5"
   workflow_dispatch:
     inputs:
       dry_run:
