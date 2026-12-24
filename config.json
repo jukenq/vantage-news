@@ -1,6 +1,6 @@
 {
   "timezone": "America/New_York",
-  "send_time": "06:00",
+  "send_time": "07:00",
   "give_up_time": "09:00",
   "currency": "USD",
   "calendar_feed_url": "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
